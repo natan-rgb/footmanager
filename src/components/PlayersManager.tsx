@@ -915,20 +915,18 @@ export function PlayersManager() {
                     )}
                   </div>
                 ) : (
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-2.5">
-                    <div className="flex flex-wrap gap-3">
-                      <div className="inline-flex items-center gap-1.5">
-                        <span className="text-xs text-[var(--mist)]">Buts</span>
-                        <span className="min-w-[1.25rem] text-center font-[family-name:var(--font-display)] text-[var(--turf-bright)]">
-                          {stats.goals}
-                        </span>
-                      </div>
-                      <div className="inline-flex items-center gap-1.5">
-                        <span className="text-xs text-[var(--mist)]">Passes</span>
-                        <span className="min-w-[1.25rem] text-center font-[family-name:var(--font-display)] text-sky-300">
-                          {stats.assists}
-                        </span>
-                      </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[var(--line)] pt-2 sm:mt-3 sm:gap-x-3 sm:pt-2.5">
+                    <div className="inline-flex items-center gap-1">
+                      <span className="text-xs text-[var(--mist)]">Buts</span>
+                      <span className="min-w-[1.1rem] text-center font-[family-name:var(--font-display)] text-[var(--turf-bright)]">
+                        {stats.goals}
+                      </span>
+                    </div>
+                    <div className="inline-flex items-center gap-1">
+                      <span className="text-xs text-[var(--mist)]">Passes</span>
+                      <span className="min-w-[1.1rem] text-center font-[family-name:var(--font-display)] text-sky-300">
+                        {stats.assists}
+                      </span>
                     </div>
                     <div className="text-sm">
                       {isPlayerInjured(player) ? (
