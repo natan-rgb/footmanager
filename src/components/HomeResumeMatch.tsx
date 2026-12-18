@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { formatMatchDateShort } from "@/lib/match-date";
 import { supabase } from "@/lib/supabase/client";
 
 type ResumeMatch = {
@@ -12,15 +13,6 @@ type ResumeMatch = {
   home_score: number | null;
   away_score: number | null;
 };
-
-function formatShortDate(iso: string | null): string | null {
-  if (!iso) return null;
-  return new Date(`${iso}T12:00:00`).toLocaleDateString("fr-FR", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-  });
-}
 
 export function HomeResumeMatch() {
   const [match, setMatch] = useState<ResumeMatch | null>(null);
@@ -63,7 +55,7 @@ export function HomeResumeMatch() {
 
   if (loading || !match) return null;
 
-  const dateLabel = formatShortDate(match.match_date);
+  const dateLabel = formatMatchDateShort(match.match_date);
   const hasScore =
     match.home_score !== null && match.away_score !== null;
   const detail = hasScore

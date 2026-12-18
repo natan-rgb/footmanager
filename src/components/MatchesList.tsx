@@ -4,21 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { fetchTeamProfile } from "@/lib/team";
+import { formatMatchDate } from "@/lib/match-date";
 import {
   FORMAT_LABELS,
   VENUE_LABELS,
   type MatchSheet,
 } from "@/lib/types";
-
-function formatDate(value: string | null) {
-  if (!value) return "Date non définie";
-  return new Date(`${value}T12:00:00`).toLocaleDateString("fr-FR", {
-    weekday: "short",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
 
 function normalizeSearch(value: string) {
   return value
@@ -280,7 +271,7 @@ export function MatchesList() {
                           {played ? "Joué" : "À jouer"}
                         </span>
                         <span className="thumb-badge bg-black/30 text-white/90">
-                          {formatDate(match.match_date)}
+                          {formatMatchDate(match.match_date)}
                         </span>
                         <span className="meta-secondary hidden md:inline">
                           {FORMAT_LABELS[match.match_format] ?? "Foot à 11"}
