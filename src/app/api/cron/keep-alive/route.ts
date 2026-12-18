@@ -1,13 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
+import { connection } from "next/server";
 import { NextResponse } from "next/server";
-
-export const dynamic = "force-dynamic";
 
 /**
  * Ping léger de la base — appelé par le cron Vercel tous les 3 jours
  * pour éviter la mise en pause (inactivité) sur le free tier Supabase.
  */
 export async function GET(request: Request) {
+  await connection();
   const auth = request.headers.get("authorization");
   const cronHeader = request.headers.get("x-vercel-cron");
   const secret = process.env.CRON_SECRET;
