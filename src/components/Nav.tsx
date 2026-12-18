@@ -321,8 +321,9 @@ export function Nav() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--ink)] pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 sm:py-3 lg:gap-6 lg:px-10 lg:py-3.5">
+    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--ink)] pt-[env(safe-area-inset-top)]">
+      {/* Barre toujours au-dessus du fond sombre du menu Plus */}
+      <div className="relative z-[60] mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 sm:py-3 lg:gap-6 lg:px-10 lg:py-3.5">
         <Link
           href="/"
           aria-label={teamName}
@@ -372,37 +373,25 @@ export function Nav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <GlobalSearch onOpenChange={(next) => next && setMenuOpen(false)} />
-        {/* « Plus » — pages hors barre du bas / nav tablette */}
-        <button
-          type="button"
-          className={`inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${
-            menuOpen ||
-            mobileMoreLinks.some((l) => isActivePath(pathname, l.href))
-              ? "border-[var(--turf-bright)]/45 bg-[var(--turf)]/20 text-[var(--turf-bright)] shadow-[0_0_20px_var(--turf-glow)]"
-              : "border-[var(--line)] bg-white/[0.03] text-white hover:bg-white/5 active:bg-white/10"
-          }`}
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          aria-label={menuOpen ? "Fermer le menu" : "Plus de pages"}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              className="h-5 w-5"
-              aria-hidden
-            >
-              <path d="M6 6l12 12" />
-              <path d="M18 6 6 18" />
-            </svg>
-          ) : (
-            <>
+          <GlobalSearch onOpenChange={(next) => next && setMenuOpen(false)} />
+          {/* « Plus » — pages hors barre du bas / nav tablette */}
+          <button
+            type="button"
+            className={`inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${
+              menuOpen ||
+              mobileMoreLinks.some((l) => isActivePath(pathname, l.href))
+                ? "border-[var(--turf-bright)]/45 bg-[var(--turf)]/20 text-[var(--turf-bright)] shadow-[0_0_20px_var(--turf-glow)]"
+                : "border-[var(--line)] bg-white/[0.03] text-white hover:bg-white/5 active:bg-white/10"
+            }`}
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            aria-label={menuOpen ? "Fermer le menu" : "Plus de pages"}
+            onClick={(event) => {
+              event.stopPropagation();
+              setMenuOpen((open) => !open);
+            }}
+          >
+            {menuOpen ? (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -413,69 +402,88 @@ export function Nav() {
                 className="h-5 w-5"
                 aria-hidden
               >
-                <circle cx="5" cy="12" r="1.5" fill="currentColor" />
-                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-                <circle cx="19" cy="12" r="1.5" fill="currentColor" />
+                <path d="M6 6l12 12" />
+                <path d="M18 6 6 18" />
               </svg>
-              <span className="pr-0.5 text-xs">Plus</span>
-            </>
-          )}
-        </button>
+            ) : (
+              <>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="h-5 w-5"
+                  aria-hidden
+                >
+                  <circle cx="5" cy="12" r="1.5" fill="currentColor" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                  <circle cx="19" cy="12" r="1.5" fill="currentColor" />
+                </svg>
+                <span className="pr-0.5 text-xs">Plus</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Menu Plus — reste en haut (pas la barre Accueil / Effectif / …) */}
-      <div
-        id={menuId}
-        className={menuOpen ? "block" : "hidden"}
-      >
-        <button
-          type="button"
-          aria-label="Fermer le menu"
-          className="fixed inset-0 z-40 bg-black/70"
-          onClick={() => setMenuOpen(false)}
-        />
-        <nav
-          aria-label="Plus de pages"
-          className="relative z-50 max-h-[min(78dvh,36rem)] overflow-y-auto border-t border-[var(--line)] bg-[var(--panel-solid)] px-3 py-3 sm:px-4 sm:py-4"
-        >
-          <p className="mb-2.5 px-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mist)]">
-            Plus de pages
-          </p>
-          <ul className="mx-auto flex max-w-6xl flex-col gap-1.5 sm:grid sm:grid-cols-2 sm:gap-2.5">
-            {mobileMoreLinks.map((link) => {
-              const active = isActivePath(pathname, link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-12 items-center gap-3 rounded-2xl px-3.5 py-3 text-left text-sm font-semibold sm:min-h-[4.5rem] sm:flex-col sm:justify-center sm:gap-1.5 sm:px-2 sm:text-center sm:font-medium ${
-                      active
-                        ? "bg-[var(--turf)] text-white shadow-[0_8px_24px_var(--turf-glow)]"
-                        : "border border-[var(--line)] bg-white/[0.03] text-white/90 hover:text-white active:bg-white/10 sm:text-[var(--mist)]"
-                    }`}
-                  >
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center">
-                      {link.icon}
-                    </span>
-                    <span className="min-w-0 flex-1 sm:flex-none">
-                      {link.label}
-                    </span>
-                    <span
-                      className="text-[var(--mist)] sm:hidden"
-                      aria-hidden
+      {/* Menu Plus — panneau sous la barre, fond sombre en dessous */}
+      {menuOpen ? (
+        <>
+          <div
+            role="presentation"
+            className="fixed inset-0 z-[45] bg-black/70"
+            onPointerDown={(event) => {
+              event.preventDefault();
+              setMenuOpen(false);
+            }}
+          />
+          <nav
+            id={menuId}
+            aria-label="Plus de pages"
+            className="relative z-[55] max-h-[min(78dvh,36rem)] overflow-y-auto border-t border-[var(--line)] bg-[var(--panel-solid)] px-3 py-3 sm:px-4 sm:py-4"
+          >
+            <p className="mb-2.5 px-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--mist)]">
+              Plus de pages
+            </p>
+            <ul className="mx-auto flex max-w-6xl flex-col gap-1.5 sm:grid sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-3">
+              {mobileMoreLinks.map((link) => {
+                const active = isActivePath(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex min-h-12 items-center gap-3 rounded-2xl px-3.5 py-3 text-left text-sm font-semibold sm:min-h-[4.5rem] sm:flex-col sm:justify-center sm:gap-1.5 sm:px-2 sm:text-center sm:font-medium ${
+                        active
+                          ? "bg-[var(--turf)] text-white shadow-[0_8px_24px_var(--turf-glow)]"
+                          : "border border-[var(--line)] bg-white/[0.03] text-white/90 hover:text-white active:bg-white/10 sm:text-[var(--mist)]"
+                      }`}
                     >
-                      ›
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </div>
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center">
+                        {link.icon}
+                      </span>
+                      <span className="min-w-0 flex-1 sm:flex-none">
+                        {link.label}
+                      </span>
+                      <span
+                        className="text-[var(--mist)] sm:hidden"
+                        aria-hidden
+                      >
+                        ›
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </>
+      ) : (
+        <div id={menuId} hidden />
+      )}
     </header>
   );
 }
