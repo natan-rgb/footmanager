@@ -4,9 +4,11 @@ import { useEffect } from "react";
 import { runAutoBackup } from "@/lib/backup";
 
 function scheduleIdle(fn: () => void, timeoutMs: number) {
-  if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-    const id = window.requestIdleCallback(() => fn(), { timeout: timeoutMs });
-    return () => window.cancelIdleCallback(id);
+  const ric = window.requestIdleCallback?.bind(window);
+  const cic = window.cancelIdleCallback?.bind(window);
+  if (ric && cic) {
+    const id = ric(() => fn(), { timeout: timeoutMs });
+    return () => cic(id);
   }
   const id = window.setTimeout(fn, Math.min(timeoutMs, 2500));
   return () => window.clearTimeout(id);
