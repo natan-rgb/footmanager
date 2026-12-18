@@ -12,6 +12,7 @@ import { CardIcon } from "@/components/CardIcon";
 import { InjuryIcon, SubIcon } from "@/components/EventIcons";
 import { KitColorPicker } from "@/components/KitColorPicker";
 import { MatchCallupsPanel } from "@/components/MatchCallupsPanel";
+import { MatchSheetQrModal } from "@/components/MatchSheetQrModal";
 import { OpponentMemoryPanel } from "@/components/OpponentMemoryPanel";
 import {
   MatchResultEntry,
@@ -133,6 +134,7 @@ export function MatchSheetManager({ matchId }: { matchId: string }) {
   const [error, setError] = useState<string | null>(null);
   const [lineupMessage, setLineupMessage] = useState<string | null>(null);
   const [hasTypicalLineup, setHasTypicalLineup] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
   const [sheetTab, setSheetTab] = useState<
     "infos" | "compo" | "convo" | "checklist" | "resultat"
   >("compo");
@@ -1585,11 +1587,36 @@ export function MatchSheetManager({ matchId }: { matchId: string }) {
             </p>
           ) : null}
         </div>
-        <div className="flex w-full sm:w-auto">
+        <div className="flex w-full gap-2 sm:w-auto">
+          <button
+            type="button"
+            onClick={() => setQrOpen(true)}
+            className="tap-scale inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:flex-none sm:px-4 sm:py-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.85"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+              aria-hidden
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3" />
+              <path d="M21 14v7h-7" />
+              <path d="M17 21h-3v-3" />
+            </svg>
+            QR
+          </button>
           <button
             type="button"
             onClick={() => void handleShareMatch()}
-            className="tap-scale inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--turf-bright)]/50 px-3 text-sm font-semibold text-[var(--turf-bright)] transition hover:bg-[var(--turf)]/20 sm:w-auto sm:px-4 sm:py-2"
+            className="tap-scale inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--turf-bright)]/50 px-3 text-sm font-semibold text-[var(--turf-bright)] transition hover:bg-[var(--turf)]/20 sm:flex-none sm:px-4 sm:py-2"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -2668,6 +2695,19 @@ export function MatchSheetManager({ matchId }: { matchId: string }) {
           </div>
         </div>
       )}
+
+      {sheet ? (
+        <MatchSheetQrModal
+          matchId={sheet.id}
+          existingToken={sheet.share_token}
+          opponent={meta.opponent}
+          open={qrOpen}
+          onClose={() => setQrOpen(false)}
+          onToken={(token) =>
+            setSheet((prev) => (prev ? { ...prev, share_token: token } : prev))
+          }
+        />
+      ) : null}
 
       <VictoryBadge
         open={Boolean(victoryBadge)}

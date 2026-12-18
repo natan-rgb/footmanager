@@ -123,6 +123,8 @@ export type MatchSheet = {
   captain_player_id: string | null;
   /** Plans corners / coups francs (rôles + note) */
   set_pieces: unknown;
+  /** Jeton public pour /partage/feuille/[token] (QR parents) */
+  share_token?: string | null;
   kit_color: string;
   opponent_kit_color: string;
   home_score: number | null;
