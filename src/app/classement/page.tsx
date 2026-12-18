@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PageHierarchy } from "@/components/PageHierarchy";
 import { ScorersRanking } from "@/components/ScorersRanking";
 
@@ -8,7 +9,13 @@ export default function ClassementPage() {
         title="Buteurs & passes"
         lead="Classement des buteurs et passeurs."
       />
-      <ScorersRanking />
+      <Suspense
+        fallback={
+          <p className="text-sm text-[var(--mist)]">Chargement du classement…</p>
+        }
+      >
+        <ScorersRanking />
+      </Suspense>
     </div>
   );
 }
