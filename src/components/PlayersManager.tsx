@@ -723,7 +723,7 @@ export function PlayersManager() {
             return (
               <li
                 key={player.id}
-                className={`surface-card p-3 sm:p-3.5 ${
+                className={`surface-card p-2.5 sm:p-3.5 ${
                   isEditing
                     ? "border-[var(--turf-bright)]/35 bg-[var(--turf)]/15"
                     : isPlayerInjured(player)
@@ -735,21 +735,22 @@ export function PlayersManager() {
                           : ""
                 }`}
               >
-                <div className="flex items-start gap-1 sm:gap-2">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] font-[family-name:var(--font-display)] text-base text-[var(--turf-bright)] ring-1 ring-white/15 sm:h-12 sm:w-12 sm:text-lg">
+                <div className="flex items-center gap-0.5 sm:items-start sm:gap-2">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] font-[family-name:var(--font-display)] text-sm text-[var(--turf-bright)] ring-1 ring-white/15 sm:h-12 sm:w-12 sm:text-lg">
                     {player.jersey_number}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex min-w-0 items-center">
-                      <p className="min-w-0 truncate text-base font-semibold text-white">
+                    {/* Mobile : nom + actions en un seul bloc compact */}
+                    <div className="inline-flex max-w-full min-w-0 items-center">
+                      <p className="min-w-0 truncate text-[0.95rem] font-semibold leading-tight text-white sm:text-base">
                         {playerDisplayName(player)}
                       </p>
-                      <div className="flex shrink-0 items-center">
+                      <span className="inline-flex shrink-0 items-center pl-0.5">
                         {isEditing ? (
                           <button
                             type="button"
                             onClick={cancelEdit}
-                            className="ml-1 min-h-8 rounded-lg border border-[var(--line)] px-2 py-1 text-xs font-semibold text-[var(--mist)] sm:min-h-10 sm:rounded-xl sm:px-3 sm:py-2"
+                            className="min-h-8 rounded-md border border-[var(--line)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--mist)] sm:min-h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-xs"
                           >
                             {saving ? "…" : autoSaved ? "Fermer ✓" : "Fermer"}
                           </button>
@@ -758,7 +759,7 @@ export function PlayersManager() {
                             type="button"
                             onClick={() => startEdit(player)}
                             aria-label={`Modifier ${player.name}`}
-                            className="inline-flex h-8 w-7 items-center justify-center rounded-md text-[var(--turf-bright)] active:bg-white/10 sm:h-11 sm:w-11 sm:rounded-xl"
+                            className="inline-flex h-7 w-6 items-center justify-center text-[var(--turf-bright)] active:bg-white/10 sm:h-11 sm:w-11 sm:rounded-xl"
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden>
                               <path d="M12 20h9" />
@@ -770,7 +771,7 @@ export function PlayersManager() {
                           type="button"
                           onClick={() => void handleDelete(player.id)}
                           aria-label={`Supprimer ${player.name}`}
-                          className="-ml-0.5 inline-flex h-8 w-7 items-center justify-center rounded-md text-red-300 active:bg-white/10 sm:ml-0 sm:h-11 sm:w-11 sm:rounded-xl"
+                          className="-ml-1 inline-flex h-7 w-6 items-center justify-center text-red-300 active:bg-white/10 sm:ml-0 sm:h-11 sm:w-11 sm:rounded-xl"
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden>
                             <path d="M3 6h18" />
@@ -778,7 +779,7 @@ export function PlayersManager() {
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
                           </svg>
                         </button>
-                      </div>
+                      </span>
                     </div>
                     <div className="mt-0.5 flex min-w-0 flex-wrap items-center gap-1 sm:mt-1 sm:gap-1.5">
                       <p className="meta-secondary">
