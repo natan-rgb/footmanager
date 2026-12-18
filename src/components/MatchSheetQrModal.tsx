@@ -6,7 +6,12 @@ import {
   buildQrImageUrl,
   ensureMatchSheetShareToken,
 } from "@/lib/match-sheet-share";
-import { copyShareText } from "@/lib/share";
+import {
+  copyShareText,
+  shareNative,
+  sharePreferWhatsApp,
+  shareResultMessage,
+} from "@/lib/share";
 import { toastInfo } from "@/lib/toast";
 
 type Props = {
@@ -18,6 +23,53 @@ type Props = {
   onToken: (token: string) => void;
 };
 
+async function shareQrWithImage(options: {
+  url: string;
+  opponent: string;
+}): Promise<"shared" | "cancelled" | "fallback"> {
+  const title = `Feuille vs ${options.opponent.trim() || "Adversaire"}`;
+  const text = `Scan ce QR pour voir la compo (sans compte) :\n${options.url}`;
+
+  try {
+    if (typeof navigator !== "undefined" && navigator.share) {
+      const qrSrc = buildQrImageUrl(options.url, 512);
+      let file: File | null = null;
+      try {
+        const res = await fetch(qrSrc);
+        if (res.ok) {
+          const blob = await res.blob();
+          file = new File([blob], "feuille-qr.png", {
+            type: blob.type || "image/png",
+          });
+        }
+      } catch {
+        file = null;
+      }
+
+      if (
+        file &&
+        typeof navigator.canShare === "function" &&
+        navigator.canShare({ files: [file] })
+      ) {
+        await navigator.share({
+          title,
+          text,
+          url: options.url,
+          files: [file],
+        });
+        return "shared";
+      }
+
+      await navigator.share({ title, text, url: options.url });
+      return "shared";
+    }
+  } catch (e) {
+    if (e instanceof Error && e.name === "AbortError") return "cancelled";
+  }
+
+  return "fallback";
+}
+
 export function MatchSheetQrModal({
   matchId,
   existingToken,
@@ -28,6 +80,7 @@ export function MatchSheetQrModal({
 }: Props) {
   const [url, setUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const onTokenRef = useRef(onToken);
   onTokenRef.current = onToken;
@@ -113,11 +166,50 @@ export function MatchSheetQrModal({
                 width={220}
                 height={220}
                 className="h-[220px] w-[220px]"
+                crossOrigin="anonymous"
               />
             </div>
             <p className="break-all text-center text-[11px] text-[var(--mist)]">
               {url}
             </p>
+            <button
+              type="button"
+              disabled={sharing}
+              className="tap-scale flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--turf-bright)] text-sm font-semibold text-[var(--ink)] disabled:opacity-60"
+              onClick={async () => {
+                setSharing(true);
+                const label = opponent.trim() || "Adversaire";
+                const result = await shareQrWithImage({ url, opponent: label });
+                if (result === "shared") {
+                  toastInfo("QR proposé au partage.");
+                  setSharing(false);
+                  return;
+                }
+                if (result === "cancelled") {
+                  setSharing(false);
+                  return;
+                }
+
+                const text = `Scan ce QR / ouvre le lien pour la compo :\n${url}`;
+                const title = `Feuille vs ${label}`;
+                const viaWa = await sharePreferWhatsApp({ title, text });
+                if (viaWa === "unavailable") {
+                  const native = await shareNative({ title, text });
+                  const msg = shareResultMessage(native);
+                  if (msg) toastInfo(msg);
+                  else if (native === "unavailable") {
+                    const ok = await copyShareText(url);
+                    toastInfo(ok ? "Lien copié." : "Partage indisponible.");
+                  }
+                } else {
+                  const msg = shareResultMessage(viaWa);
+                  if (msg) toastInfo(msg);
+                }
+                setSharing(false);
+              }}
+            >
+              {sharing ? "Partage…" : "Partager le QR"}
+            </button>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -133,14 +225,13 @@ export function MatchSheetQrModal({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="tap-scale inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--turf-bright)] text-sm font-semibold text-[var(--ink)]"
+                className="tap-scale inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--turf-bright)]/50 text-sm font-semibold text-[var(--turf-bright)]"
               >
                 Ouvrir
               </a>
             </div>
             <p className="text-center text-[11px] text-[var(--mist)]">
-              Sur le même Wi‑Fi / app en ligne, les parents scannent et voient la
-              compo.
+              Partage le QR (ou le lien) : WhatsApp, Messages, Mail…
             </p>
           </div>
         ) : null}
