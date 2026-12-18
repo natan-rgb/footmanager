@@ -1,69 +1,58 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import { CoachSpark } from "@/components/CoachSpark";
+import { HomeDashboard } from "@/components/HomeDashboard";
+import { HomeHeroBrand } from "@/components/HomeHeroBrand";
+import { HomeResumeMatch } from "@/components/HomeResumeMatch";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="page-shell gap-5 sm:gap-8">
+      <section className="relative overflow-hidden rounded-[1.5rem] border border-[var(--line)] shadow-[var(--shadow-panel)] sm:rounded-[1.85rem]">
+        <div
+          className="absolute inset-0 transition-[background] duration-700"
+          style={{ background: "var(--club-bg)" }}
+          aria-hidden
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 60% at 10% 0%, var(--turf-glow), transparent 55%)",
+          }}
+          aria-hidden
+        />
+        <div className="relative z-10 flex flex-col gap-3 p-4 sm:gap-5 sm:p-8">
+          <HomeHeroBrand />
+          <p className="max-w-lg text-sm leading-relaxed text-white/85 sm:text-base">
+            Compose ton onze, gère ton effectif, suis tes matchs.
           </p>
+          <Suspense fallback={null}>
+            <HomeResumeMatch />
+          </Suspense>
+          <div className="grid w-full grid-cols-2 gap-2 pt-1 sm:flex sm:flex-row sm:gap-3">
+            <Link
+              href="/joueurs"
+              className="btn-primary min-h-12 w-full sm:w-auto"
+            >
+              Effectif
+            </Link>
+            <Link
+              href="/matchs/nouveau"
+              className="btn-ghost min-h-12 w-full sm:w-auto"
+            >
+              Nouveau match
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      <Suspense fallback={null}>
+        <CoachSpark />
+      </Suspense>
+      <Suspense fallback={null}>
+        <HomeDashboard />
+      </Suspense>
     </div>
   );
 }
