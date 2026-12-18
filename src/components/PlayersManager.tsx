@@ -735,21 +735,21 @@ export function PlayersManager() {
                           : ""
                 }`}
               >
-                <div className="flex items-start gap-1.5 sm:gap-2">
+                <div className="flex items-start gap-1 sm:gap-2">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] font-[family-name:var(--font-display)] text-base text-[var(--turf-bright)] ring-1 ring-white/15 sm:h-12 sm:w-12 sm:text-lg">
                     {player.jersey_number}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex min-w-0 items-center gap-0.5 sm:gap-1">
-                      <p className="min-w-0 flex-1 truncate text-base font-semibold text-white">
+                    <div className="flex min-w-0 items-center">
+                      <p className="min-w-0 truncate text-base font-semibold text-white">
                         {playerDisplayName(player)}
                       </p>
-                      <div className="-mr-1 flex shrink-0 items-center sm:mr-0">
+                      <div className="flex shrink-0 items-center">
                         {isEditing ? (
                           <button
                             type="button"
                             onClick={cancelEdit}
-                            className="min-h-9 rounded-xl border border-[var(--line)] px-2.5 py-1.5 text-xs font-semibold text-[var(--mist)] sm:min-h-10 sm:px-3 sm:py-2"
+                            className="ml-1 min-h-8 rounded-lg border border-[var(--line)] px-2 py-1 text-xs font-semibold text-[var(--mist)] sm:min-h-10 sm:rounded-xl sm:px-3 sm:py-2"
                           >
                             {saving ? "…" : autoSaved ? "Fermer ✓" : "Fermer"}
                           </button>
@@ -758,9 +758,9 @@ export function PlayersManager() {
                             type="button"
                             onClick={() => startEdit(player)}
                             aria-label={`Modifier ${player.name}`}
-                            className="inline-flex h-9 w-8 items-center justify-center rounded-lg text-[var(--turf-bright)] active:bg-white/10 sm:h-11 sm:w-11 sm:rounded-xl"
+                            className="inline-flex h-8 w-7 items-center justify-center rounded-md text-[var(--turf-bright)] active:bg-white/10 sm:h-11 sm:w-11 sm:rounded-xl"
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden>
                               <path d="M12 20h9" />
                               <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                             </svg>
@@ -770,9 +770,9 @@ export function PlayersManager() {
                           type="button"
                           onClick={() => void handleDelete(player.id)}
                           aria-label={`Supprimer ${player.name}`}
-                          className="inline-flex h-9 w-8 items-center justify-center rounded-lg text-red-300 active:bg-white/10 sm:h-11 sm:w-11 sm:rounded-xl"
+                          className="-ml-0.5 inline-flex h-8 w-7 items-center justify-center rounded-md text-red-300 active:bg-white/10 sm:ml-0 sm:h-11 sm:w-11 sm:rounded-xl"
                         >
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden>
                             <path d="M3 6h18" />
                             <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
